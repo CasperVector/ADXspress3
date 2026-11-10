@@ -2099,12 +2099,12 @@ static void xsp3DataTaskC(void *xspAD)
         // fragile at frames 0 and 1.
         if (acquire && (frameNumber == 0)) {
             notready_count = 0;
-            notready = pXspAD->getNumFramesRead();
+            notready = pXspAD->getNumFramesRead() == 1;
             while (notready) {
                 usleep(50);
-                notready = pXspAD->getNumFramesRead();
+                notready = pXspAD->getNumFramesRead() == 1;
                 notready_count += 1;
-                if (notready_count > 30000) {
+                if (notready_count > 300) {
                     notready = 0;
                     printf("frames may not be ready.\n");
                 }
