@@ -419,6 +419,16 @@ asynStatus Xspress3::connect(void)
             mark = 2;
             clock_src = XSP4_CLK_SRC_MIDPLN_LMK61E2;
         }
+#else
+        if (generation == 3) {
+            clock_src = XSP3M_CLK_SRC_LMK61E2;
+        } else if (generation == 2) {
+            if (mark == 2) {
+                clock_src = XSP4_CLK_SRC_MIDPLN_LMK61E2;
+            } else {
+                clock_src = XSP3M_CLK_SRC_CDCM61004;
+            }
+        }
 #endif
 
         asynPrint(this->pasynUserSelf, ASYN_TRACE_FLOW, "%s Setting up clocks. Generation: %d Mark: %d Clock source: %d\n", functionName, generation, mark, clock_src);
